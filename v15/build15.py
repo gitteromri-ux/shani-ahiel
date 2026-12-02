@@ -34,9 +34,6 @@ STICK['he']=('מוכנים להתחיל?','בואו נדבר','זמינה בוו
 FCTA={'he':('מוכנים להתחיל?','ספרו לי איפה העסק נמצא, ואחזור אליכם.'),'en':('Ready to start?','Tell me where your business is, and I will get back to you.')}
 STRIP15={'he':('עשור בברלין, <em>במספרים.</em>','Yafo · Shishi · Amano · Selina ברלין'),'en':('A decade in Berlin, <em>by the numbers.</em>','Yafo · Shishi · Amano · Selina Berlin')}
 STORY15={'he':'מתל אביב לברלין, <em>צעד אחרי צעד.</em>','en':'From Tel Aviv to Berlin, <em>step by step.</em>'}
-# Yafo = the company everything was built under (venues card descriptor only)
-for lg,newk in (('he','החברה · מסעדה ובר'),('en','The company · restaurant &amp; bar')):
-    D[lg]['venues']=[(k,y,n,(newk if k=='yafo' else kd),l) for k,y,n,kd,l in D[lg]['venues']]
 # Ofra photos (from Shani) – used only once the processed files exist in img/ and meta.json
 OFRA=[n for n in ('ofra-sign','ofra-terrace','ofra-awning') if n in META]
 OFRA_ALT={'ofra-sign':{'he':'אורחות מחייכות מתחת לשלט העגול של Ofra','en':'Two women laughing under the round Ofra sign'},
