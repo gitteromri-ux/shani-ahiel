@@ -184,3 +184,13 @@ for lg,fn in (('he','index.html'),('en','en/index.html')):
 for s in ARTS:
     open(f'blog/{s}.html','w').write(article('he',s));open(f'en/blog/{s}.html','w').write(article('en',s))
 print('ok',CV)
+
+# ---- Omri (Dec 2): the word "הבראה"/turnaround is removed everywhere ----
+import glob
+_RP=[('הקמה, הבראה, ליווי','הקמה, ליווי'),('>הבראה</span>','>ליווי ותפעול</span>'),
+     ('Openings, turnarounds, ongoing','Openings, ongoing'),('openings, turnarounds, ongoing','openings, ongoing'),
+     ('>Turnarounds</span>','>Operations</span>'),('>Turnaround</span>','>Operations</span>'),('שצריך הבראה.','שצריך להחזיר שליטה.')]
+for _f in glob.glob('*.html')+glob.glob('blog/*.html')+glob.glob('en/*.html')+glob.glob('en/blog/*.html'):
+    _s=open(_f).read();_o=_s
+    for a,b in _RP:_s=_s.replace(a,b)
+    if _s!=_o:open(_f,'w').write(_s)
